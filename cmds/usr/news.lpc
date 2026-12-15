@@ -4,7 +4,7 @@
 inherit F_CLEAN_UP;
 #include <ansi.h>
 
-#define LOCATION "/u/qingyun/workroom"
+#define LOCATION "/u/lijia/workroom"
 #define Nboard "/clone/board/news_b"
 string bshort();
 int do_look();
@@ -15,7 +15,6 @@ int main(object me, string arg) {
   seteuid(getuid(me));
   board = find_object(Nboard);
   if (!board) {
-    board = new("/clone/board/news_b");
     if (!find_object(LOCATION))
       call_other(LOCATION, "???");
     call_other(Nboard, "???");
