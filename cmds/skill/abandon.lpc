@@ -48,7 +48,7 @@ int main(object me, string arg) {
     return notify_fail("你有问题啊。你不就是这级别么？\n");
   if (lvl > skill_lvl || lvl > 800)
     return notify_fail("你这项技能并没有学到这个级别。\n");
-  if (undefinedp((me->query_skills())[skill]))
+  if (!mapp(me->query_skills()) || undefinedp((me->query_skills())[skill]))
     return notify_fail("你并没有学过这项技能。\n");
   if ((int)skill_lvl >= 100) {
     write(HIW "确定将" + to_chinese(skill) + "(" + skill + ")" +
